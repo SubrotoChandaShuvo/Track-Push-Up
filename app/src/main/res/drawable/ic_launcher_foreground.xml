@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimal upward chevron + counter bar symbolizing push-ups -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,68 L74,68 C75.66,68 77,66.66 77,65 C77,63.34 75.66,62 74,62 L34,62 C32.34,62 31,63.34 31,65 C31,66.66 32.34,68 34,68 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,32 L72,50 C73.17,51.17 73.17,53.07 72,54.24 C70.83,55.41 68.93,55.41 67.76,54.24 L54,40.49 L40.24,54.24 C39.07,55.41 37.17,55.41 36,54.24 C34.83,53.07 34.83,51.17 36,50 L54,32 Z" />
+</vector>
+
