@@ -2,6 +2,8 @@ package com.pushuptracker.data.backup
 
 import com.pushuptracker.data.local.entity.PushUpEntryEntity
 import com.pushuptracker.data.local.entity.PushUpTypeEntity
+import com.pushuptracker.data.local.entity.WorkoutSessionEntity
+import com.pushuptracker.domain.model.DurationUtils
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -11,10 +13,11 @@ data class BackupPayload(
     val version: Int = CURRENT_VERSION,
     val exportedAtMillis: Long,
     val types: List<BackupType>,
-    val entries: List<BackupEntry>
+    val entries: List<BackupEntry>,
+    val sessions: List<BackupSession> = emptyList()
 ) {
     companion object {
-        const val CURRENT_VERSION = 1
+        const val CURRENT_VERSION = 2
     }
 }
 
@@ -37,6 +40,16 @@ data class BackupEntry(
     val timestampMillis: Long
 )
 
+@Serializable
+data class BackupSession(
+    val id: Long,
+    val durationSeconds: Int,
+    val localDate: String,
+    val startedAtMillis: Long,
+    val endedAtMillis: Long,
+    val note: String = ""
+)
+
 object BackupSerializer {
     private val json = Json {
         prettyPrint = true
@@ -46,6 +59,7 @@ object BackupSerializer {
     fun encode(
         types: List<PushUpTypeEntity>,
         entries: List<PushUpEntryEntity>,
+        sessions: List<WorkoutSessionEntity> = emptyList(),
         exportedAtMillis: Long = System.currentTimeMillis()
     ): String {
         val payload = BackupPayload(
@@ -69,6 +83,16 @@ object BackupSerializer {
                     localDate = it.localDate,
                     timestampMillis = it.timestampMillis
                 )
+            },
+            sessions = sessions.map {
+                BackupSession(
+                    id = it.id,
+                    durationSeconds = it.durationSeconds,
+                    localDate = it.localDate,
+                    startedAtMillis = it.startedAtMillis,
+                    endedAtMillis = it.endedAtMillis,
+                    note = it.note
+                )
             }
         )
         return json.encodeToString(payload)
@@ -87,11 +111,16 @@ object BackupSerializer {
                     "Backup file contains an invalid rep count (${entry.reps})."
                 }
             }
+            payload.sessions.forEach { session ->
+                require(session.durationSeconds in DurationUtils.MIN_DURATION_SECONDS..DurationUtils.MAX_DURATION_SECONDS) {
+                    "Backup file contains an invalid session duration (${session.durationSeconds}s)."
+                }
+            }
             payload
         }
     }
 
-    fun BackupPayload.toEntities(): Pair<List<PushUpTypeEntity>, List<PushUpEntryEntity>> {
+    fun BackupPayload.toEntities(): Triple<List<PushUpTypeEntity>, List<PushUpEntryEntity>, List<WorkoutSessionEntity>> {
         val typeEntities = types.map {
             PushUpTypeEntity(
                 id = it.id,
@@ -111,7 +140,16 @@ object BackupSerializer {
                 timestampMillis = it.timestampMillis
             )
         }
-        return typeEntities to entryEntities
+        val sessionEntities = sessions.map {
+            WorkoutSessionEntity(
+                id = it.id,
+                durationSeconds = it.durationSeconds,
+                localDate = it.localDate,
+                startedAtMillis = it.startedAtMillis,
+                endedAtMillis = it.endedAtMillis,
+                note = it.note
+            )
+        }
+        return Triple(typeEntities, entryEntities, sessionEntities)
     }
 }
-

@@ -4,10 +4,12 @@ import androidx.room.withTransaction
 import com.pushuptracker.data.local.AppDatabase
 import com.pushuptracker.data.local.entity.PushUpEntryEntity
 import com.pushuptracker.data.local.entity.PushUpTypeEntity
+import com.pushuptracker.data.local.entity.WorkoutSessionEntity
 import com.pushuptracker.data.local.model.DayTotal
 import com.pushuptracker.data.local.model.EntryWithType
 import com.pushuptracker.data.local.model.TypeTotal
 import com.pushuptracker.domain.model.DateFormatters
+import com.pushuptracker.domain.model.DurationUtils
 import com.pushuptracker.domain.model.PushUpValidation
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
@@ -17,6 +19,7 @@ class PushUpRepository(
 ) {
     private val typeDao = database.pushUpTypeDao()
     private val entryDao = database.pushUpEntryDao()
+    private val sessionDao = database.workoutSessionDao()
 
     // --- Types ---
     fun observeAllTypes(): Flow<List<PushUpTypeEntity>> = typeDao.observeAllTypes()
@@ -24,6 +27,7 @@ class PushUpRepository(
 
     suspend fun getAllTypes(): List<PushUpTypeEntity> = typeDao.getAllTypes()
     suspend fun getAllEntries(): List<PushUpEntryEntity> = entryDao.getAllEntries()
+    suspend fun getAllSessions(): List<WorkoutSessionEntity> = sessionDao.getAllSessions()
 
     suspend fun addCustomType(rawName: String): Result<Long> {
         val validatedName = PushUpValidation.validateTypeName(rawName)
@@ -144,18 +148,60 @@ class PushUpRepository(
         entryDao.deleteById(entryId)
     }
 
+    // --- Workout Sessions (Exercise Time) ---
+    fun observeTotalSecondsForDay(localDate: String): Flow<Int> =
+        sessionDao.observeTotalSecondsForDay(localDate)
+
+    fun observeSessionsForDay(localDate: String): Flow<List<WorkoutSessionEntity>> =
+        sessionDao.observeSessionsForDay(localDate)
+
+    fun observeAllTimeSeconds(): Flow<Int> = sessionDao.observeAllTimeSeconds()
+    fun observeSessionCount(): Flow<Int> = sessionDao.observeSessionCount()
+
+    suspend fun addWorkoutSession(
+        durationSeconds: Int,
+        localDate: String,
+        startedAtMillis: Long,
+        endedAtMillis: Long,
+        note: String = "",
+        today: LocalDate = LocalDate.now()
+    ): Result<Long> {
+        if (durationSeconds !in DurationUtils.MIN_DURATION_SECONDS..DurationUtils.MAX_DURATION_SECONDS) {
+            return Result.failure(IllegalArgumentException("Duration must be between 1 second and 24 hours."))
+        }
+        PushUpValidation.validateLocalDateString(localDate, today)
+            .getOrElse { return Result.failure(it) }
+        val session = WorkoutSessionEntity(
+            durationSeconds = durationSeconds,
+            localDate = localDate,
+            startedAtMillis = startedAtMillis,
+            endedAtMillis = endedAtMillis,
+            note = note.trim().take(60)
+        )
+        return Result.success(sessionDao.insert(session))
+    }
+
+    suspend fun deleteWorkoutSession(sessionId: Long) {
+        sessionDao.deleteById(sessionId)
+    }
+
     suspend fun replaceAllData(
         types: List<PushUpTypeEntity>,
-        entries: List<PushUpEntryEntity>
+        entries: List<PushUpEntryEntity>,
+        sessions: List<WorkoutSessionEntity> = emptyList()
     ) {
         database.withTransaction {
             entryDao.deleteAll()
             typeDao.deleteAll()
+            sessionDao.deleteAll()
             if (types.isNotEmpty()) {
                 typeDao.insertAll(types)
             }
             if (entries.isNotEmpty()) {
                 entryDao.insertAll(entries)
+            }
+            if (sessions.isNotEmpty()) {
+                sessionDao.insertAll(sessions)
             }
         }
     }

@@ -51,6 +51,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pushuptracker.data.local.model.EntryWithType
 import com.pushuptracker.domain.model.DateFormatters
+import com.pushuptracker.domain.model.DurationUtils
 import com.pushuptracker.ui.components.ConfirmDeleteDialog
 import com.pushuptracker.ui.components.EmptyStateCard
 import com.pushuptracker.ui.components.EntryRowCard
@@ -195,6 +196,14 @@ fun TodayScreen(
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        if (uiState.todayExerciseSeconds > 0) {
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = "EXERCISE TIME: ${DurationUtils.formatCompact(uiState.todayExerciseSeconds)}",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                        }
                     }
                 }
             }

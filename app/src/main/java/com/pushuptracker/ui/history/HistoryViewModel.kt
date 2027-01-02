@@ -23,6 +23,8 @@ import kotlinx.coroutines.launch
 
 data class HistoryUiState(
     val allTimeTotal: Int = 0,
+    val allTimeExerciseSeconds: Int = 0,
+    val allTimeSessionCount: Int = 0,
     val allTimeTypeTotals: List<TypeTotal> = emptyList(),
     val days: List<DayTotal> = emptyList(),
     val allTypes: List<PushUpTypeEntity> = emptyList(),
@@ -75,8 +77,14 @@ class HistoryViewModel(
         )
     }
 
+    private val timeTotalsFlow = combine(
+        repository.observeAllTimeSeconds(),
+        repository.observeSessionCount()
+    ) { seconds, count -> seconds to count }
+
     val uiState: StateFlow<HistoryUiState> = combine(
         repository.observeAllTimeTotal(),
+        timeTotalsFlow,
         repository.observeAllTimeTypeTotals(),
         repository.observeDayTotals(),
         repository.observeAllTypes(),
@@ -85,19 +93,23 @@ class HistoryViewModel(
         messageFlow
     ) { values ->
         @Suppress("UNCHECKED_CAST")
-        val chartTriple = values[5] as Triple<Pair<ChartRange, Long?>, String?, HistoryChartData>
+        val timePair = values[1] as Pair<Int, Int>
+        @Suppress("UNCHECKED_CAST")
+        val chartTriple = values[6] as Triple<Pair<ChartRange, Long?>, String?, HistoryChartData>
         @Suppress("UNCHECKED_CAST")
         HistoryUiState(
             allTimeTotal = values[0] as Int,
-            allTimeTypeTotals = values[1] as List<TypeTotal>,
-            days = values[2] as List<DayTotal>,
-            allTypes = values[3] as List<PushUpTypeEntity>,
-            customQuickIncrement = values[4] as Int,
+            allTimeExerciseSeconds = timePair.first,
+            allTimeSessionCount = timePair.second,
+            allTimeTypeTotals = values[2] as List<TypeTotal>,
+            days = values[3] as List<DayTotal>,
+            allTypes = values[4] as List<PushUpTypeEntity>,
+            customQuickIncrement = values[5] as Int,
             chartRange = chartTriple.first.first,
             selectedTypeId = chartTriple.first.second,
             selectedBarDate = chartTriple.second,
             chartData = chartTriple.third,
-            message = values[6] as String?
+            message = values[7] as String?
         )
     }.stateIn(
         scope = viewModelScope,

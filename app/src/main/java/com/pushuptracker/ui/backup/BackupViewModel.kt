@@ -37,7 +37,8 @@ class BackupViewModel(
                 runCatching {
                     val types = repository.getAllTypes()
                     val entries = repository.getAllEntries()
-                    val json = BackupSerializer.encode(types, entries)
+                    val sessions = repository.getAllSessions()
+                    val json = BackupSerializer.encode(types, entries, sessions)
                     context.contentResolver.openOutputStream(uri)?.use { stream ->
                         stream.write(json.toByteArray(Charsets.UTF_8))
                         stream.flush()
@@ -87,8 +88,8 @@ class BackupViewModel(
             _uiState.update { it.copy(isWorking = true, pendingImport = null) }
             val result = withContext(Dispatchers.IO) {
                 runCatching {
-                    val (types, entries) = payload.toEntities()
-                    repository.replaceAllData(types, entries)
+                    val (types, entries, sessions) = payload.toEntities()
+                    repository.replaceAllData(types, entries, sessions)
                     entries.size
                 }
             }

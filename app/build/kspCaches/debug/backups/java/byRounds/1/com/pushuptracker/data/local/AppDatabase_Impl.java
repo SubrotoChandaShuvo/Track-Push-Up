@@ -15,6 +15,8 @@ import com.pushuptracker.data.local.dao.PushUpEntryDao;
 import com.pushuptracker.data.local.dao.PushUpEntryDao_Impl;
 import com.pushuptracker.data.local.dao.PushUpTypeDao;
 import com.pushuptracker.data.local.dao.PushUpTypeDao_Impl;
+import com.pushuptracker.data.local.dao.WorkoutSessionDao;
+import com.pushuptracker.data.local.dao.WorkoutSessionDao_Impl;
 import java.lang.Class;
 import java.lang.Override;
 import java.lang.String;
@@ -35,10 +37,12 @@ public final class AppDatabase_Impl extends AppDatabase {
 
   private volatile PushUpEntryDao _pushUpEntryDao;
 
+  private volatile WorkoutSessionDao _workoutSessionDao;
+
   @Override
   @NonNull
   protected SupportSQLiteOpenHelper createOpenHelper(@NonNull final DatabaseConfiguration config) {
-    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(1) {
+    final SupportSQLiteOpenHelper.Callback _openCallback = new RoomOpenHelper(config, new RoomOpenHelper.Delegate(2) {
       @Override
       public void createAllTables(@NonNull final SupportSQLiteDatabase db) {
         db.execSQL("CREATE TABLE IF NOT EXISTS `push_up_types` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL COLLATE NOCASE, `is_default` INTEGER NOT NULL, `is_hidden` INTEGER NOT NULL, `sort_order` INTEGER NOT NULL, `created_at_millis` INTEGER NOT NULL)");
@@ -46,14 +50,17 @@ public final class AppDatabase_Impl extends AppDatabase {
         db.execSQL("CREATE TABLE IF NOT EXISTS `push_up_entries` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `type_id` INTEGER NOT NULL, `reps` INTEGER NOT NULL, `local_date` TEXT NOT NULL, `timestamp_millis` INTEGER NOT NULL, FOREIGN KEY(`type_id`) REFERENCES `push_up_types`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_push_up_entries_type_id` ON `push_up_entries` (`type_id`)");
         db.execSQL("CREATE INDEX IF NOT EXISTS `index_push_up_entries_local_date` ON `push_up_entries` (`local_date`)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS `workout_sessions` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `duration_seconds` INTEGER NOT NULL, `local_date` TEXT NOT NULL, `started_at_millis` INTEGER NOT NULL, `ended_at_millis` INTEGER NOT NULL, `note` TEXT NOT NULL)");
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_workout_sessions_local_date` ON `workout_sessions` (`local_date`)");
         db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '308302d3acbe68c839d183e42257b9c5')");
+        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c97b1ccc86ed6a03c3bb9e85b190a49e')");
       }
 
       @Override
       public void dropAllTables(@NonNull final SupportSQLiteDatabase db) {
         db.execSQL("DROP TABLE IF EXISTS `push_up_types`");
         db.execSQL("DROP TABLE IF EXISTS `push_up_entries`");
+        db.execSQL("DROP TABLE IF EXISTS `workout_sessions`");
         final List<? extends RoomDatabase.Callback> _callbacks = mCallbacks;
         if (_callbacks != null) {
           for (RoomDatabase.Callback _callback : _callbacks) {
@@ -133,9 +140,26 @@ public final class AppDatabase_Impl extends AppDatabase {
                   + " Expected:\n" + _infoPushUpEntries + "\n"
                   + " Found:\n" + _existingPushUpEntries);
         }
+        final HashMap<String, TableInfo.Column> _columnsWorkoutSessions = new HashMap<String, TableInfo.Column>(6);
+        _columnsWorkoutSessions.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsWorkoutSessions.put("duration_seconds", new TableInfo.Column("duration_seconds", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsWorkoutSessions.put("local_date", new TableInfo.Column("local_date", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsWorkoutSessions.put("started_at_millis", new TableInfo.Column("started_at_millis", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsWorkoutSessions.put("ended_at_millis", new TableInfo.Column("ended_at_millis", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsWorkoutSessions.put("note", new TableInfo.Column("note", "TEXT", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        final HashSet<TableInfo.ForeignKey> _foreignKeysWorkoutSessions = new HashSet<TableInfo.ForeignKey>(0);
+        final HashSet<TableInfo.Index> _indicesWorkoutSessions = new HashSet<TableInfo.Index>(1);
+        _indicesWorkoutSessions.add(new TableInfo.Index("index_workout_sessions_local_date", false, Arrays.asList("local_date"), Arrays.asList("ASC")));
+        final TableInfo _infoWorkoutSessions = new TableInfo("workout_sessions", _columnsWorkoutSessions, _foreignKeysWorkoutSessions, _indicesWorkoutSessions);
+        final TableInfo _existingWorkoutSessions = TableInfo.read(db, "workout_sessions");
+        if (!_infoWorkoutSessions.equals(_existingWorkoutSessions)) {
+          return new RoomOpenHelper.ValidationResult(false, "workout_sessions(com.pushuptracker.data.local.entity.WorkoutSessionEntity).\n"
+                  + " Expected:\n" + _infoWorkoutSessions + "\n"
+                  + " Found:\n" + _existingWorkoutSessions);
+        }
         return new RoomOpenHelper.ValidationResult(true, null);
       }
-    }, "308302d3acbe68c839d183e42257b9c5", "99bb4ce03b1ca4872cb12758210fbbe9");
+    }, "c97b1ccc86ed6a03c3bb9e85b190a49e", "567dd255c240bcf5352887404604887d");
     final SupportSQLiteOpenHelper.Configuration _sqliteConfig = SupportSQLiteOpenHelper.Configuration.builder(config.context).name(config.name).callback(_openCallback).build();
     final SupportSQLiteOpenHelper _helper = config.sqliteOpenHelperFactory.create(_sqliteConfig);
     return _helper;
@@ -146,7 +170,7 @@ public final class AppDatabase_Impl extends AppDatabase {
   protected InvalidationTracker createInvalidationTracker() {
     final HashMap<String, String> _shadowTablesMap = new HashMap<String, String>(0);
     final HashMap<String, Set<String>> _viewTables = new HashMap<String, Set<String>>(0);
-    return new InvalidationTracker(this, _shadowTablesMap, _viewTables, "push_up_types","push_up_entries");
+    return new InvalidationTracker(this, _shadowTablesMap, _viewTables, "push_up_types","push_up_entries","workout_sessions");
   }
 
   @Override
@@ -164,6 +188,7 @@ public final class AppDatabase_Impl extends AppDatabase {
       }
       _db.execSQL("DELETE FROM `push_up_entries`");
       _db.execSQL("DELETE FROM `push_up_types`");
+      _db.execSQL("DELETE FROM `workout_sessions`");
       super.setTransactionSuccessful();
     } finally {
       super.endTransaction();
@@ -183,6 +208,7 @@ public final class AppDatabase_Impl extends AppDatabase {
     final HashMap<Class<?>, List<Class<?>>> _typeConvertersMap = new HashMap<Class<?>, List<Class<?>>>();
     _typeConvertersMap.put(PushUpTypeDao.class, PushUpTypeDao_Impl.getRequiredConverters());
     _typeConvertersMap.put(PushUpEntryDao.class, PushUpEntryDao_Impl.getRequiredConverters());
+    _typeConvertersMap.put(WorkoutSessionDao.class, WorkoutSessionDao_Impl.getRequiredConverters());
     return _typeConvertersMap;
   }
 
@@ -225,6 +251,20 @@ public final class AppDatabase_Impl extends AppDatabase {
           _pushUpEntryDao = new PushUpEntryDao_Impl(this);
         }
         return _pushUpEntryDao;
+      }
+    }
+  }
+
+  @Override
+  public WorkoutSessionDao workoutSessionDao() {
+    if (_workoutSessionDao != null) {
+      return _workoutSessionDao;
+    } else {
+      synchronized(this) {
+        if(_workoutSessionDao == null) {
+          _workoutSessionDao = new WorkoutSessionDao_Impl(this);
+        }
+        return _workoutSessionDao;
       }
     }
   }

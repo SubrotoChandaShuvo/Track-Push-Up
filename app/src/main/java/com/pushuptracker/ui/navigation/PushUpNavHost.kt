@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Today
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -32,11 +33,14 @@ import com.pushuptracker.ui.history.HistoryScreen
 import com.pushuptracker.ui.history.HistoryViewModel
 import com.pushuptracker.ui.today.TodayScreen
 import com.pushuptracker.ui.today.TodayViewModel
+import com.pushuptracker.ui.timer.TimerScreen
+import com.pushuptracker.ui.timer.TimerViewModel
 import com.pushuptracker.ui.types.TypesScreen
 import com.pushuptracker.ui.types.TypesViewModel
 
 sealed class Route(val route: String) {
     data object Today : Route("today")
+    data object Timer : Route("timer")
     data object History : Route("history")
     data object Types : Route("types")
     data object Backup : Route("backup")
@@ -53,6 +57,7 @@ private data class BottomTab(
 
 private val bottomTabs = listOf(
     BottomTab(Route.Today, "Today", Icons.Outlined.Today),
+    BottomTab(Route.Timer, "Timer", Icons.Outlined.Timer),
     BottomTab(Route.History, "History", Icons.Outlined.History),
     BottomTab(Route.Types, "Types", Icons.Outlined.Category)
 )
@@ -110,6 +115,13 @@ fun PushUpNavHost(
                     factory = TodayViewModel.Factory(repository, preferencesManager)
                 )
                 TodayScreen(viewModel = vm)
+            }
+
+            composable(Route.Timer.route) {
+                val vm: TimerViewModel = viewModel(
+                    factory = TimerViewModel.Factory(repository)
+                )
+                TimerScreen(viewModel = vm)
             }
 
             composable(Route.History.route) {

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pushuptracker.domain.PushUpValidationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-02T14:44:27" hostname="Subrotos-MacBook-Air.local" time="0.01">
+<testsuite name="com.pushuptracker.domain.PushUpValidationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-02T14:55:49" hostname="Subrotos-MacBook-Air.local" time="0.008">
   <properties/>
   <testcase name="formatFriendlyDate_formatsTodayYesterdayAndOlder" classname="com.pushuptracker.domain.PushUpValidationTest" time="0.007"/>
-  <testcase name="dateValidation_allowsTodayAndPast_rejectsFuture" classname="com.pushuptracker.domain.PushUpValidationTest" time="0.0"/>
-  <testcase name="validateTypeName_trimsAndChecksBounds" classname="com.pushuptracker.domain.PushUpValidationTest" time="0.001"/>
-  <testcase name="parseAndValidateReps_acceptsBoundaryValues" classname="com.pushuptracker.domain.PushUpValidationTest" time="0.001"/>
+  <testcase name="dateValidation_allowsTodayAndPast_rejectsFuture" classname="com.pushuptracker.domain.PushUpValidationTest" time="0.001"/>
+  <testcase name="validateTypeName_trimsAndChecksBounds" classname="com.pushuptracker.domain.PushUpValidationTest" time="0.0"/>
+  <testcase name="parseAndValidateReps_acceptsBoundaryValues" classname="com.pushuptracker.domain.PushUpValidationTest" time="0.0"/>
   <testcase name="parseAndValidateReps_rejectsInvalidValues" classname="com.pushuptracker.domain.PushUpValidationTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

@@ -23,6 +23,7 @@ data class TodayUiState(
     val todayTotal: Int = 0,
     val typeTotals: List<TypeTotal> = emptyList(),
     val todayEntries: List<EntryWithType> = emptyList(),
+    val todayExerciseSeconds: Int = 0,
     val allTypes: List<PushUpTypeEntity> = emptyList(),
     val customQuickIncrement: Int = PreferencesManager.DEFAULT_CUSTOM_INCREMENT,
     val isDarkMode: Boolean = true,
@@ -43,6 +44,7 @@ class TodayViewModel(
         currentDate.flatMapLatest { repository.observeDayTotal(it) },
         currentDate.flatMapLatest { repository.observeTypeTotalsForDay(it) },
         currentDate.flatMapLatest { repository.observeEntriesForDay(it) },
+        currentDate.flatMapLatest { repository.observeTotalSecondsForDay(it) },
         repository.observeAllTypes(),
         preferencesManager.customQuickIncrement,
         preferencesManager.isDarkMode,
@@ -54,10 +56,11 @@ class TodayViewModel(
             todayTotal = values[1] as Int,
             typeTotals = values[2] as List<TypeTotal>,
             todayEntries = values[3] as List<EntryWithType>,
-            allTypes = values[4] as List<PushUpTypeEntity>,
-            customQuickIncrement = values[5] as Int,
-            isDarkMode = values[6] as Boolean,
-            message = values[7] as String?
+            todayExerciseSeconds = values[4] as Int,
+            allTypes = values[5] as List<PushUpTypeEntity>,
+            customQuickIncrement = values[6] as Int,
+            isDarkMode = values[7] as Boolean,
+            message = values[8] as String?
         )
     }.stateIn(
         scope = viewModelScope,

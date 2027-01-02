@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pushuptracker.domain.PushUpStatsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-02T14:44:27" hostname="Subrotos-MacBook-Air.local" time="0.0">
+<testsuite name="com.pushuptracker.domain.PushUpStatsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2027-01-02T14:55:49" hostname="Subrotos-MacBook-Air.local" time="0.001">
   <properties/>
   <testcase name="calculateTypeTotals_forSingleDay_groupsAndSortsDescending" classname="com.pushuptracker.domain.PushUpStatsTest" time="0.0"/>
   <testcase name="calculateDayTotals_returnsNewestFirstWithCounts" classname="com.pushuptracker.domain.PushUpStatsTest" time="0.0"/>
   <testcase name="calculateTypeTotals_allTime_preservesHiddenTypeRecords" classname="com.pushuptracker.domain.PushUpStatsTest" time="0.0"/>
-  <testcase name="calculateAllTimeTotal_sumsAllEntries" classname="com.pushuptracker.domain.PushUpStatsTest" time="0.0"/>
+  <testcase name="calculateAllTimeTotal_sumsAllEntries" classname="com.pushuptracker.domain.PushUpStatsTest" time="0.001"/>
   <testcase name="calculateDayTotal_sumsOnlyMatchingLocalDate" classname="com.pushuptracker.domain.PushUpStatsTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

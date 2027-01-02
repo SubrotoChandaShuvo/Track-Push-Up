@@ -4,24 +4,29 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.pushuptracker.data.local.dao.PushUpEntryDao
 import com.pushuptracker.data.local.dao.PushUpTypeDao
+import com.pushuptracker.data.local.dao.WorkoutSessionDao
 import com.pushuptracker.data.local.entity.PushUpEntryEntity
 import com.pushuptracker.data.local.entity.PushUpTypeEntity
+import com.pushuptracker.data.local.entity.WorkoutSessionEntity
 
 @Database(
     entities = [
         PushUpTypeEntity::class,
-        PushUpEntryEntity::class
+        PushUpEntryEntity::class,
+        WorkoutSessionEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun pushUpTypeDao(): PushUpTypeDao
     abstract fun pushUpEntryDao(): PushUpEntryDao
+    abstract fun workoutSessionDao(): WorkoutSessionDao
 
     companion object {
         private const val DATABASE_NAME = "push_up_tracker.db"
@@ -43,6 +48,26 @@ abstract class AppDatabase : RoomDatabase() {
             "Pseudo Planche"
         )
 
+        val MIGRATION_1_2: Migration = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `workout_sessions` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `duration_seconds` INTEGER NOT NULL,
+                        `local_date` TEXT NOT NULL,
+                        `started_at_millis` INTEGER NOT NULL,
+                        `ended_at_millis` INTEGER NOT NULL,
+                        `note` TEXT NOT NULL DEFAULT ''
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_workout_sessions_local_date` ON `workout_sessions` (`local_date`)"
+                )
+            }
+        }
+
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -58,6 +83,7 @@ abstract class AppDatabase : RoomDatabase() {
                 AppDatabase::class.java,
                 DATABASE_NAME
             )
+                .addMigrations(MIGRATION_1_2)
                 .addCallback(object : Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         super.onCreate(db)
@@ -83,4 +109,3 @@ abstract class AppDatabase : RoomDatabase() {
         }
     }
 }
-

@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pushuptracker.domain.model.DateFormatters
+import com.pushuptracker.domain.model.DurationUtils
 import com.pushuptracker.ui.components.EmptyStateCard
 import com.pushuptracker.ui.components.PushUpTypeIcon
 
@@ -131,6 +132,15 @@ fun HistoryScreen(
                             ),
                             color = MaterialTheme.colorScheme.onSecondaryContainer
                         )
+                        if (uiState.allTimeExerciseSeconds > 0) {
+                            Spacer(modifier = Modifier.height(6.dp))
+                            val sessionsLabel = if (uiState.allTimeSessionCount == 1) "1 session" else "${uiState.allTimeSessionCount} sessions"
+                            Text(
+                                text = "Exercise time: ${DurationUtils.formatCompact(uiState.allTimeExerciseSeconds)} · $sessionsLabel",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+                            )
+                        }
 
                         if (uiState.allTimeTypeTotals.isNotEmpty()) {
                             Spacer(modifier = Modifier.height(12.dp))

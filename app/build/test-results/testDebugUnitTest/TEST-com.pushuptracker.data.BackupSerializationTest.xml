@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.pushuptracker.data.BackupSerializationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-02T14:44:27" hostname="Subrotos-MacBook-Air.local" time="0.032">
+<testsuite name="com.pushuptracker.data.BackupSerializationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-02T14:55:49" hostname="Subrotos-MacBook-Air.local" time="0.036">
   <properties/>
-  <testcase name="decode_rejectsInvalidRepsOrMissingType" classname="com.pushuptracker.data.BackupSerializationTest" time="0.022"/>
-  <testcase name="backupRoundTrip_preservesTypesHiddenFlagsAndEntries" classname="com.pushuptracker.data.BackupSerializationTest" time="0.01"/>
+  <testcase name="decode_rejectsInvalidRepsOrMissingType" classname="com.pushuptracker.data.BackupSerializationTest" time="0.026"/>
+  <testcase name="backupRoundTrip_preservesTypesHiddenFlagsEntriesAndSessions" classname="com.pushuptracker.data.BackupSerializationTest" time="0.01"/>
+  <testcase name="decode_acceptsV1BackupWithoutSessions" classname="com.pushuptracker.data.BackupSerializationTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
