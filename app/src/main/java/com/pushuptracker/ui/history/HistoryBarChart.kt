@@ -73,6 +73,7 @@ import com.pushuptracker.domain.model.ChartBuilder
 import com.pushuptracker.domain.model.ChartRange
 import com.pushuptracker.domain.model.DateFormatters
 import com.pushuptracker.domain.model.HistoryChartData
+import com.pushuptracker.ui.components.PushUpTypeIcon
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -173,6 +174,7 @@ fun HistoryBarChartCard(
                     )
                     filterableTypes.forEach { type ->
                         DropdownMenuItem(
+                            leadingIcon = { PushUpTypeIcon(typeName = type.name, size = 28.dp) },
                             text = {
                                 Text(if (type.isHidden) "${type.name} (hidden)" else type.name)
                             },

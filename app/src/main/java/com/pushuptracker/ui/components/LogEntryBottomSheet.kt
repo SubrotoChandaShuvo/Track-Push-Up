@@ -166,6 +166,7 @@ fun LogEntryBottomSheet(
                 ) {
                     availableTypes.forEach { type ->
                         DropdownMenuItem(
+                            leadingIcon = { PushUpTypeIcon(typeName = type.name, size = 30.dp) },
                             text = {
                                 Text(if (type.isHidden) "${type.name} (hidden)" else type.name)
                             },

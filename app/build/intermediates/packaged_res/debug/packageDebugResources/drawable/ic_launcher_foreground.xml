@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ground / floor bar in Forge Orange for energetic PR accent -->
+    <path
+        android:fillColor="#FB923C"
+        android:pathData="M28,69 L80,69 C81.66,69 83,70.34 83,72 C83,73.66 81.66,75 80,75 L28,75 C26.34,75 25,73.66 25,72 C25,70.34 26.34,69 28,69 Z" />
+
+    <!-- Athletic stylized push-up body (head + angled torso/legs + strong supporting arm) in Volt Lime -->
+    <!-- Head -->
+    <path
+        android:fillColor="#B7F34D"
+        android:pathData="M71,39 A5.5,5.5 0 1,1 70.99,39 Z" />
+
+    <!-- Torso and legs plank line -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B7F34D"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M29,60 L64,45" />
+
+    <!-- Supporting front arm down to the floor -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B7F34D"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M62,46 L68,62" />
+
+    <!-- Subtle power chevron accent in Steel Cyan -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M43,39 L49,33 L55,39" />
+</vector>

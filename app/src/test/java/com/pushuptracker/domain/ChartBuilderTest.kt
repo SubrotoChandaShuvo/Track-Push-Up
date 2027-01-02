@@ -82,7 +82,7 @@ class ChartBuilderTest {
         )
 
         // Filter to typeId = 1 only
-        val type1DayTotals = PushUpStats.calculateDayTotals(entries.filter { it.typeId == 1 })
+        val type1DayTotals = PushUpStats.calculateDayTotals(entries.filter { it.typeId == 1L })
         val chart = ChartBuilder.buildChartData(type1DayTotals, ChartRange.LAST_7_DAYS, today)
 
         assertEquals(7, chart.points.size)

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pushuptracker.domain.model.DateFormatters
 import com.pushuptracker.ui.components.EmptyStateCard
+import com.pushuptracker.ui.components.PushUpTypeIcon
 
 @Composable
 fun HistoryScreen(
@@ -168,11 +170,18 @@ fun HistoryScreen(
                                             horizontalArrangement = Arrangement.SpaceBetween,
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
-                                            Text(
-                                                text = if (total.isHidden) "${total.typeName} (hidden)" else total.typeName,
-                                                style = MaterialTheme.typography.bodyLarge,
-                                                color = MaterialTheme.colorScheme.onSecondaryContainer
-                                            )
+                                            Row(
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                modifier = Modifier.weight(1f)
+                                            ) {
+                                                PushUpTypeIcon(typeName = total.typeName, size = 28.dp)
+                                                Spacer(modifier = Modifier.width(10.dp))
+                                                Text(
+                                                    text = if (total.isHidden) "${total.typeName} (hidden)" else total.typeName,
+                                                    style = MaterialTheme.typography.bodyLarge,
+                                                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                                                )
+                                            }
                                             Text(
                                                 text = total.totalReps.toString(),
                                                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),

@@ -4,12 +4,41 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Minimal upward chevron + counter bar symbolizing push-ups -->
+    <!-- Ground / floor bar in Forge Orange for energetic PR accent -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,68 L74,68 C75.66,68 77,66.66 77,65 C77,63.34 75.66,62 74,62 L34,62 C32.34,62 31,63.34 31,65 C31,66.66 32.34,68 34,68 Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,32 L72,50 C73.17,51.17 73.17,53.07 72,54.24 C70.83,55.41 68.93,55.41 67.76,54.24 L54,40.49 L40.24,54.24 C39.07,55.41 37.17,55.41 36,54.24 C34.83,53.07 34.83,51.17 36,50 L54,32 Z" />
-</vector>
+        android:fillColor="#FB923C"
+        android:pathData="M28,69 L80,69 C81.66,69 83,70.34 83,72 C83,73.66 81.66,75 80,75 L28,75 C26.34,75 25,73.66 25,72 C25,70.34 26.34,69 28,69 Z" />
 
+    <!-- Athletic stylized push-up body (head + angled torso/legs + strong supporting arm) in Volt Lime -->
+    <!-- Head -->
+    <path
+        android:fillColor="#B7F34D"
+        android:pathData="M71,39 A5.5,5.5 0 1,1 70.99,39 Z" />
+
+    <!-- Torso and legs plank line -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B7F34D"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M29,60 L64,45" />
+
+    <!-- Supporting front arm down to the floor -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B7F34D"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M62,46 L68,62" />
+
+    <!-- Subtle power chevron accent in Steel Cyan -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M43,39 L49,33 L55,39" />
+</vector>
